@@ -11,6 +11,10 @@ public class TrackingMain {
         diseasedArea = processor.fillingSpots(diseasedArea);
         Finder finder = new Finder();
         finder.spotsCounter(diseasedArea, image);
+
+        for (Lesion lesion : finder.getLesionsList()) {
+            System.out.println(lesion);
+        }
         return finder.getLesionsList();
     }
 

@@ -15,6 +15,10 @@ public class Leaves2Main {
 
         Finder finder = new Finder();
         int spotsCount = finder.spotsCounter(diseasedArea, image);
+
+        for (Lesion lesion : finder.getLesionsList()) {
+            System.out.println(lesion);
+        }
         System.out.println("Total spots detected: " + spotsCount);
 
         boolean[][] realSpots = finder.getRealSpots();
