@@ -15,7 +15,7 @@ public class TrackingLesions {
                 double distancey = before.get(i).getCenterY() - after.get(j).getCenterY();
                 double distance = Math.hypot(distancex, distancey);
                 if (distance <= distanceMax) {
-                    pairs.add(new double[]{i, j, distance});
+                    pairs.add(new double[]{distance, i, j});
                 }
             }
         }
