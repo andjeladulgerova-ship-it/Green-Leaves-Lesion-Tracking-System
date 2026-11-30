@@ -57,7 +57,6 @@ public class Finder {
 
                         sumXPerimeter += currX;
                         sumYPerimeter += currY;
-                        perimeterCount++;
 
                         if (currX == 0 || currX >= width -1  || currY == 0 || currY >= height - 1) {
                             edgeDetected = true;
@@ -88,7 +87,6 @@ public class Finder {
                         double centreYPerimeter = (double) sumYPerimeter / count;
                         Lesion lesion = new Lesion(spotsCount, count, perimeterCount, centreXPerimeter, centreYPerimeter, mean, variance);
                         lesionsList.add(lesion);
-                        System.out.println(lesion);
                     }
                 }
             }
