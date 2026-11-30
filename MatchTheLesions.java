@@ -16,30 +16,30 @@ public class MatchTheLesions {
 
     public String getChanges() {
         if (before == null) {
-            return "NEW lesion detected: " + after.toString();
+            return "NEW LESION DETECTED";
         }
         if (after == null) {
-            return "Lesion disappeared: " + before.toString();
+            return "LESION DISAPPEARED";
         }
         double change = (double) (after.getArea() - before.getArea()) / before.getArea();
         if (change > 0.1) {
-            return "Lesion grew: " + before.toString() + " -> " + after.toString();
+            return "LESION GROWED";
         } else if (change < -0.1) {
-            return "Lesion shrank: " + before.toString() + " -> " + after.toString();
+            return "LESION SHRANK";
         } else {
-            return "Lesion unchanged: " + before.toString() + " -> " + after.toString();
+            return "LESION UNCHANGED";
         }
     }
 
     @Override
     public String toString() {
         String changes = getChanges();
-        if (changes.equals("NEW lesion detected: " + after.toString())) {
-            return changes;
-        } else if (changes.equals("Lesion disappeared: " + before.toString())) {
-            return changes;
+        if (changes.equals("NEW LESION DETECTED")) {
+            return changes + ": spot" + after.getId() + " (area " + after.getArea() + " )"; 
+        } else if (changes.equals("LESION DISAPPEARED")) {
+            return changes + ": spot " + before.getId() + " (area " + before.getArea() + " )";
         } else {
-            return "Lesion comparison: " + before.toString() + " -> " + after.toString() + ". Changes: " + changes;
+            return changes + ": spot " + before.getId() + " -> spot " + after.getId() + " (area " + before.getArea() + " -> " + after.getArea() + ")";
         }
     }
 }
