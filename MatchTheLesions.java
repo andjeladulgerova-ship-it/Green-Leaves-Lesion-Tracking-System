@@ -23,7 +23,7 @@ public class MatchTheLesions {
         }
         double change = (double) (after.getArea() - before.getArea()) / before.getArea();
         if (change > 0.1) {
-            return "LESION GROWED";
+            return "LESION GREW";
         } else if (change < -0.1) {
             return "LESION SHRANK";
         } else {
