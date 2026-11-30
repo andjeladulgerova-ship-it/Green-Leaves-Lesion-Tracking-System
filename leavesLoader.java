@@ -11,6 +11,9 @@ public class leavesLoader {
         } catch (IOException e) {
             throw new IllegalArgumentException("Image couldn't be loaded from: " + imagePath, e);
         }
+        if (image == null) {
+            throw new IllegalArgumentException("Image is not a supported format: " + imagePath);
+        }
     }
 
     public BufferedImage getImage() {
