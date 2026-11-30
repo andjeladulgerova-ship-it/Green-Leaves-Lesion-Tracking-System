@@ -16,7 +16,7 @@ public class TrackingMain {
 
     public static void main(String[] args) {
         String earlierPhoto = "/Users/andjeladulgerova/Desktop/leaf.jpeg";
-        String laterPhoto = "/Users/andjeladulgerova/Desktop/leaf2.jpeg";
+        String laterPhoto = "/Users/andjeladulgerova/Desktop/leaf_later.png";
         System.out.println("Analyzing earlier photo: " + earlierPhoto);
         ArrayList<Lesion> earlierLesions = analyze(earlierPhoto);
         System.out.println("Analyzing later photo: " + laterPhoto);
