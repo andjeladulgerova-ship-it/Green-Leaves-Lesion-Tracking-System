@@ -2,7 +2,9 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 
+//This class groups the neighbouring lesion pixels into separete lesions using the BFS and measeure their properties.
 public class Finder {
+    private static final int MIN_SPOT_SIZE = 20;
     private boolean[][] realSpots;
     private ArrayList<Lesion> lesionsList;
 
@@ -13,6 +15,8 @@ public class Finder {
     public ArrayList<Lesion> getLesionsList() {
         return lesionsList;
     }
+    //This method finds and measures all lesions and returns the number of lesions found.
+    //Lesions touching the border of the image and lesions smaller than 20 are skipped.
     public int spotsCounter(boolean[][] diseasedArea, BufferedImage image) {
         int width = diseasedArea.length;
         int height = diseasedArea[0].length;
@@ -34,6 +38,8 @@ public class Finder {
                     long sumYPerimeter = 0;
                     int perimeterCount = 0;
 
+                    //BFS, the connected-component, 4-connectivities.
+                    //(Cormen et al., Introduction to Algorithms, 2022; Rosenfeld & Pfaltz, 1966)
                     ArrayDeque<int[]> queue = new ArrayDeque<>();
                     queue.add(new int[]{x, y});
                     visited[x][y] = true;
@@ -47,9 +53,11 @@ public class Finder {
                         int red = (rgb >> 16) & 0xff;
                         int green = (rgb >> 8) & 0xff;
                         int blue = rgb & 0xff;
+                        //Brigthness (luminance) formula from the ITU-R BT.601 standard (ITU, 2011)
                         double brightness = 0.299 * red + 0.587 * green + 0.114 * blue;
 
-                        //Welfrod algorithm 
+                        //Welfrod algorithm, the mean and variance, updates pixel at a time.
+                        //(Welford, 1962; Chan et al., 1983)
                         count++;
                         double delta = brightness - mean;
                         mean += delta / count;
@@ -77,7 +85,7 @@ public class Finder {
                             }
                         }
                     }
-                    if (!edgeDetected && count >= 20) {
+                    if (!edgeDetected && count >= MIN_SPOT_SIZE) {
                         spotsCount++;
                         for (int[] pixel : spotPixels) {
                             realSpots[pixel[0]][pixel[1]] = true;

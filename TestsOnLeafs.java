@@ -3,6 +3,7 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
+//This class tests the lesion detection and tracking.
 public class TestsOnLeafs {
     static Color green = new Color(98, 149, 16);
     static Color brown = new Color(110, 80, 25);

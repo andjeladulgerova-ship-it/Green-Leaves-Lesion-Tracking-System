@@ -7,6 +7,7 @@ public class Lesion {
     private double meanBrightness;
     private double varianceBrightness;
 
+    //This class shows each lesion and its properties, values cannot be changed after they are set.
     public Lesion(int id, int area, int perimeter, double centerX, double centerY, double meanBrightness, double varianceBrightness) {
         this.id = id;
         this.area = area;

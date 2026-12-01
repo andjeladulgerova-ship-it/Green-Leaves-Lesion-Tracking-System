@@ -2,6 +2,9 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+
+//This class loads the leaf image that is provided from the file path and stores it as a BufferedImage object.
+//The class stops running if the file cannot be read, found, or is not supported and notifies the user.
 public class leavesLoader {
     private BufferedImage image;
 

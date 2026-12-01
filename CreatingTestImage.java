@@ -4,9 +4,11 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import javax.imageio.ImageIO;
 
+//This class creates a test image to test the tracking.
+//larger lesion, one dissapeared and one new.
 public class CreatingTestImage {
     public static void main(String[] args) throws Exception {
-        leavesLoader loader = new leavesLoader("/Users/andjeladulgerova/Desktop/leaf.jpeg");
+        leavesLoader loader = new leavesLoader("images/leaf.jpeg");
         BufferedImage image = loader.getImage();
         Graphics2D g2d = image.createGraphics();
 
@@ -23,7 +25,7 @@ public class CreatingTestImage {
         g2d.fillOval(160 - 8, 280 - 8, 16, 16);
 
         g2d.dispose();
-        ImageIO.write(image, "png", new File("/Users/andjeladulgerova/Desktop/leaf_later.png"));
+        ImageIO.write(image, "png", new File("images/leaf_later.png"));
         System.out.println("saved leaf_later.png");
     }
 }

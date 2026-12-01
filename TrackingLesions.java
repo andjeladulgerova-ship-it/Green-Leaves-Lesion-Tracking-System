@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 
+//This class matches lesions between the two images, using greedy nearest-centre algorithm.
 public class TrackingLesions {
     private double distanceMax;
 
@@ -7,6 +8,8 @@ public class TrackingLesions {
         this.distanceMax = distanceMax;
     }
 
+    //This method matches the closest pairs of lesions first.
+    //The unmatched lesions are showed as new or dissapeared.
     public ArrayList<MatchTheLesions> track(ArrayList<Lesion> before, ArrayList<Lesion> after) {
         ArrayList<double[]> pairs = new ArrayList<>();
         for (int i = 0; i < before.size(); i++) {

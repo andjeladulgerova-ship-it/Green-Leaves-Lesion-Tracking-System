@@ -1,6 +1,7 @@
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
+//This class measures the running time of diferent sizes images and prints the time complexity.
 public class Benchmark {
 
     static BufferedImage resize(BufferedImage original, double factor) {
@@ -22,7 +23,7 @@ public class Benchmark {
     }
 
     public static void main(String[] args) {
-        leavesLoader loader = new leavesLoader("/Users/andjeladulgerova/Desktop/leaf.jpeg");
+        leavesLoader loader = new leavesLoader("images/leaf.jpeg");
         BufferedImage original = loader.getImage();
 
         double[] factors = {0.5, 1, 2, 3, 4};
